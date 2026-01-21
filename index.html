@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Petición Especial</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background: #fdf6f9;
+            color: #333;
+        }
+
+        /* HEADER CON VIDEO */
+        header {
+            position: relative;
+            height: 80vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        header video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            min-width: 100%;
+            min-height: 100%;
+            object-fit: cover;
+            z-index: -2;
+        }
+
+        header::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: -1;
+        }
+
+        header .contenido {
+            max-width: 700px;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            margin: auto;
+        }
+
+        section {
+            padding: 50px 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .motivo {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .motivo img {
+            width: 220px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 12px;
+            object-position: center;
+        }
+
+        .motivo img.vertical {
+            width: 220px;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 12px;
+            object-position: center top;
+        }
+
+        .motivo h2 {
+            margin-top: 0;
+            color: #ff6f91;
+        }
+
+        .motivo p {
+            line-height: 1.6;
+        }
+
+        .final {
+            text-align: center;
+            background: #fff0f5;
+            border-radius: 20px;
+            padding: 50px 30px;
+        }
+
+        .final h2 {
+            color: #ff6f91;
+            font-size: 2em;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+            color: #777;
+        }
+
+        /* SECCIÓN DEL SOBRE */
+.sobre-seccion {
+    text-align: center;
+    margin: 80px auto;
+}
+
+.indicacion {
+    margin-top: 20px;
+    font-style: italic;
+    color: #888;
+}
+
+/* SOBRE */
+.sobre {
+    position: relative;
+    width: 260px;
+    height: 180px;
+    margin: auto;
+    background: #fff;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    overflow: hidden;
+    transition: height 0.8s ease;
+}
+
+/* CUANDO SE ABRE */
+.sobre.abierto {
+    height: 320px;
+}
+
+
+/* TAPA DEL SOBRE */
+.tapa {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #ffb6c1;
+    clip-path: polygon(0 0, 100% 0, 50% 55%);
+    transition: transform 0.8s ease;
+    transform-origin: top;
+    z-index: 3;
+}
+
+/* CARTA */
+.carta {
+    position: absolute;
+    inset: 15px;
+    background: #fff0f5;
+    border-radius: 8px;
+    padding: 20px;
+    transform: translateY(100%);
+    transition: transform 0.8s ease;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+
+.carta p {
+    font-size: 0.95em;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* CORAZÓN */
+.corazon {
+    width: 30px;
+    height: 30px;
+    background: pink;
+    position: relative;
+    margin: auto;
+    transform: rotate(-45deg);
+    animation: latido 1.2s infinite;
+}
+
+.corazon::before,
+.corazon::after {
+    content: "";
+    width: 30px;
+    height: 30px;
+    background: pink;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.corazon::before {
+    top: -15px;
+    left: 0;
+}
+
+.corazon::after {
+    left: 15px;
+    top: 0;
+}
+
+/* ANIMACIÓN CORAZÓN */
+@keyframes latido {
+    0%, 100% {
+        transform: scale(1) rotate(-45deg);
+    }
+    50% {
+        transform: scale(1.3) rotate(-45deg);
+    }
+}
+
+/* ESTADO ABIERTO */
+.sobre.abierto .tapa {
+    transform: rotateX(180deg);
+}
+
+.sobre.abierto .carta {
+    transform: translateY(0);
+}
+
+
+        @media (max-width: 768px) {
+            header {
+                height: 70vh;
+            }
+
+            header h1 {
+                font-size: 2.2em;
+            }
+
+            .motivo {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .motivo img {
+                width: 100%;
+                height: auto;
+            }
+        }
+        /* EMOJIS FLOTANTES */
+.lluvia {
+    position: fixed;
+    top: -5vh;
+    font-size: 24px;
+    pointer-events: none;
+    animation: caer linear forwards;
+    z-index: 0;
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+<header>
+    <video autoplay muted loop playsinline>
+        <source src="YTDown.com_YouTube_Sonido-de-Avion-despegando_Media_cyfPIPDna9M_001_1080p.mp4" type="video/mp4">
+        Tu navegador no soporta video HTML5.
+    </video>
+
+    <div class="contenido">
+        <h1>Una petición hecha con el corazón</h1>
+        <p>
+            Me gustaría que dejárais a vuestra hija Nube venir conmigo de viaje, ya que hace tiempo que queremos y pienso que va a ser una gran oportunidad de disfrutar para los dos.
+        </p>
+    </div>
+</header>
+
+<section>
+    <div class="motivo">
+        <img class="vertical" src="IMG-20241221-WA0009.jpg" alt="Motivo 1">
+        <div>
+            <h2>Motivo 1</h2>
+            <p>
+                Nube para mí es mi compañera de vida, y con la cual quiero viajar y descubrir mundo, ya que ella hace que todo sea mejor y consigue hacer que disfrute de todo mucho más si es a su lado.
+            </p>
+        </div>
+    </div>
+
+    <div class="motivo ">
+        <img class="vertical" src="flores.jpg" alt="Motivo 2">
+        <div>
+            <h2>Motivo 2</h2>
+            <p>
+                Desde que estamos hemos querido viajar juntos porque pensamos que es una actividad que va a reforzar nuestra relación y va a ser inolvidable.
+            </p>
+        </div>
+    </div>
+
+    <div class="motivo">
+        <img class="vertical" src="IMG-20250703-WA0027.jpg" alt="Motivo 3">
+        <div>
+            <h2>Motivo 3</h2>
+            <p>
+                Está en buenas manos. Soy un chico atento, amable y que va a mirar siempre por su querida hija Nube, voy a ser su apoyo siempre y la voy a proteger ante todo.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="sobre-seccion">
+    <div class="sobre" onclick="abrirSobre()">
+        <div class="tapa"></div>
+        <div class="carta">
+            <p>
+                <!-- TU TEXTO AQUÍ -->
+                Esta página es una muestra de todo lo que te quiero, de lo importante que eres para mí Nube, porque de verdad que te amo mucho y me haces sentir increíble.
+            </p>
+
+            <div class="corazon"></div>
+        </div>
+    </div>
+    <p class="indicacion">Haz clic en el sobre mi amor 💌</p>
+</section>
+
+
+<section class="final">
+    <h2>Para terminar…</h2>
+    <p>
+        Estos son los motivos por los que deseo poder tener su permiso para viajar con Nube, muchas gracias por su atención.
+    </p>
+</section>
+
+<footer>
+    Hecho con cariño Diego ❤️
+</footer>
+
+<script>
+function abrirSobre() {
+    document.querySelector('.sobre').classList.toggle('abierto');
+}
+</script>
+<script>
+const emojis = ["💗", "✈️"];
+
+function crearEmoji() {
+    const emoji = document.createElement("div");
+    emoji.classList.add("lluvia");
+    emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+
+    emoji.style.left = Math.random() * 100 + "vw";
+    emoji.style.fontSize = (16 + Math.random() * 24) + "px";
+    emoji.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(emoji);
+
+    setTimeout(() => {
+        emoji.remove();
+    }, 10000);
+}
+
+// frecuencia (más alto = menos emojis)
+setInterval(crearEmoji, 400);
+</script>
+
+</body>
+</html>
